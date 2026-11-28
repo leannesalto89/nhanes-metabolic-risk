@@ -4,7 +4,7 @@ Workspace for Leanne and Shai's course project. We will test whether diet and ph
 
 **Current status: initial workspace only.** The notebook contains Markdown sections and assignments, with no code cells. Model training, cleaning, split creation and final evaluation are future work. The repository does not contain the raw data, trained models or completed research results.
 
-Start with [the Hebrew work plan — חלוקת עבודה בעברית](docs/work-plan.md) and the [notebook scaffold](notebooks/01_metabolic_risk_prediction.ipynb). All 45 numbered chapters and subsections use the same titles and the same owner names in both: **ליאן** or **השותפה** (Shai). The initial workload estimate is 25 hours and 24 hours respectively, with explicit prerequisites and deliverables.
+Start with [the Hebrew work plan — חלוקת עבודה בעברית](docs/work-plan.md) and the [notebook scaffold](notebooks/01_metabolic_risk_prediction.ipynb). All 45 numbered chapters and subsections use the same titles and the same owner names in both: **ליאן** or **שי** (Shai). The initial workload estimate is 25 hours and 24 hours respectively, with explicit prerequisites and deliverables.
 
 ## Research and evaluation plan
 
