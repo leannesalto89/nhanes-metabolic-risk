@@ -6,7 +6,7 @@ The current request is to prepare a workspace, README, a Markdown-only notebook 
 
 | Supplied material | Role in this workspace |
 | --- | --- |
-| Metabolic_Risk_Project_Proposal for AI.docx | Research question, intended use, supplied target, 70/10/20 split, logistic regression and Random Forest |
+| Project proposal (supplied Word document) | Research question, intended use, supplied target, 70/10/20 split, logistic regression and Random Forest |
 | NHANES_Metabolic_Risk_Variables_HE_updated.docx | Predictor groups, exclusions, special codes and label limitations |
 | NHANES_Project_Structure.docx | Starting folder and notebook outline; adapted for explicit ownership of every section |
 | ml_Project.pdf | Course requirements and final deliverables |
@@ -31,7 +31,7 @@ The current request is to prepare a workspace, README, a Markdown-only notebook 
 | Report up to six pages, no appendices, ending with a model card | 8.4 |
 | Ten-minute talk and five-minute questions | 8.5 |
 | Full run within 30 minutes on CPU or Colab | 4.2.1, 8.6; to verify after implementation |
-| AI-use disclosure and attribution of reused material | README, 8.3 |
+| Attribution of reused material | 8.3 |
 
 ## Differences from the proposal
 

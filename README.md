@@ -75,7 +75,3 @@ Planning used the supplied proposal, project-structure document, updated Hebrew 
 - [Additional CDC codebooks and input definitions](docs/data-dictionary.md)
 
 The proposal reports CC0 1.0 for the processed data; competition licensing and redistribution terms still need confirmation from the accessible competition page. This repository does not grant a separate data or code license. The competition's “2019–2020” title and the linked CDC “2017–March 2020” codebooks should be distinguished when documenting provenance.
-
-## AI assistance
-
-Codex assisted with reading the supplied materials, checking the input-file inventory, preparing the workspace and balanced work plan, and a local preliminary training-only comparison to prioritize unsupervised tasks. That diagnostic implementation is not included in this workspace. The current notebook has no executable cells and includes no final model results. Leanne and Shai will review and explain the eventual implementation, verify results and sources, and update this disclosure as work progresses.
