@@ -38,7 +38,7 @@ The target describes current status under a competition rule, rather than future
 │   └── unsupervised-plan.md
 ├── notebooks/
 │   └── 01_metabolic_risk_prediction.ipynb
-├── src/
+├── source/
 │   └── metabolic_risk/              # empty placeholder for future shared code
 └── reports/
     ├── README.md
