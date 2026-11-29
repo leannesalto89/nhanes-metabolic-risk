@@ -1,6 +1,6 @@
 # Data access and local storage
 
-Use the supplied `ahoe-metabolic-risk-benchmark.zip`, or obtain the files from the [Kaggle competition data page](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/data), subject to its access terms. Extract these exact three files into `data/raw/` with your archive manager:
+This branch tracks the three project CSV files under `data/raw/`. The source is `ahoe-metabolic-risk-benchmark.zip` from the [Kaggle competition data page](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/data).
 
 | File | Rows | Columns | Role |
 | --- | ---: | ---: | --- |
@@ -10,9 +10,9 @@ Use the supplied `ahoe-metabolic-risk-benchmark.zip`, or obtain the files from t
 
 The initial archive inspection found 3,849 positive and 3,905 negative labeled rows (49.64% positive). IDs are unique within each file but restart at zero and must not be treated as NHANES participant IDs or model inputs. The inspection found two repeated predictor-and-label records after ignoring ID; decide and document the duplicate policy before splitting.
 
-`manifest.json` records shapes and SHA-256 hashes of the original CSV bytes from the supplied ZIP. It contains metadata only. The source files are not transformed or distributed in this repository.
+`manifest.json` records shapes and SHA-256 hashes of the original CSV bytes from the supplied ZIP. The manifest contains metadata for verifying the input files.
 
-Keep raw files unchanged. Later put derived tables, the saved split assignment and source hash in `data/processed/`. Both data folders are ignored except their placeholders. The repository currently contains no CSVs and no saved split.
+Keep the raw files unchanged. Save derived data and the split assignment with its source hash in `data/processed/`. The branch does not yet contain a saved split.
 
 ## Future split contract
 

@@ -2,16 +2,16 @@
 
 Workspace for Leanne and Shai's course project. We will test whether diet and physical activity add predictive value beyond demographics and BMI when identifying adults who meet the supplied metabolic-risk definition at the survey visit. If they help, we will test whether fewer original intake questions retain the gain.
 
-**Current status: initial workspace only.** The notebook contains Markdown sections and assignments, with no code cells. Model training, cleaning, split creation and final evaluation are future work. The repository does not contain the raw data, trained models or completed research results.
+**Current status.** The [working Colab notebook](https://colab.research.google.com/drive/1KVMrAsjPERflByIa-fH9qzIcKOEx31xw) contains the introduction, setup checks, and CSV inventory. Data cleaning, split creation, model training, and final evaluation are planned. This branch contains the Markdown notebook scaffold and the three input CSVs in `data/raw/`.
 
-Start with [the Hebrew work plan — חלוקת עבודה בעברית](docs/work-plan.md) and the [notebook scaffold](notebooks/01_metabolic_risk_prediction.ipynb). All 45 numbered chapters and subsections use the same titles and the same owner names in both: **ליאן** or **שי** (Shai). The initial workload estimate is 25 hours and 24 hours respectively, with explicit prerequisites and deliverables.
+Start with [the Hebrew work plan — חלוקת עבודה בעברית](docs/work-plan.md) and the [notebook scaffold](notebooks/01_metabolic_risk_prediction.ipynb). The scaffold and work plan use the same numbered headings and owners. The work plan records each task’s prerequisites and deliverables.
 
 ## Research and evaluation plan
 
 - Compare a training-prevalence naive baseline and regularized logistic regression, Random Forest and GBDT (planned implementation: LightGBM).
 - Compare four input sets before encoding: baseline (7), baseline plus diet (13), baseline plus activity (12), and all three groups (18). Compare each extension against its own model-family baseline using the same records and folds.
 - Use a persistent stratified 70/10/20 split of the labeled file with seed 42, after documenting duplicates. Fit learned preprocessing, feature selection and unsupervised transformations inside training folds only.
-- Report ROC-AUC and average precision. Choose a capacity-based referral rule on validation, then report recall, precision, referral rate and uncertainty on the locked internal test. F2 is a secondary check.
+- Report ROC-AUC and average precision. Use top-k ranking with a primary capacity of 20 calls per 100 adults and check capacities of 10 and 30 on validation. Compare recall and precision at the same capacity, and report subgroup errors and selection rates by age using the overall ranking. Evaluate the frozen primary rule on the locked internal test. F2 is a secondary check.
 - Assess a diet-only anomaly score and PCA as candidate unsupervised layers. The [planning note](docs/unsupervised-plan.md) explains why an anomaly score currently has priority for further validation. Do not automatically remove unusual records.
 - Include SHAP, three local explanations, prespecified subgroup errors and limitations.
 
@@ -29,7 +29,7 @@ The target describes current status under a competition rule, rather than future
 ├── data/
 │   ├── README.md
 │   ├── manifest.json
-│   ├── raw/                         # local input CSVs, ignored
+│   ├── raw/                         # input CSVs tracked on this branch
 │   └── processed/                   # future split assignments, ignored
 ├── docs/
 │   ├── work-plan.md                 # Hebrew assignments and dependencies
@@ -57,11 +57,11 @@ uv run jupyter lab notebooks/01_metabolic_risk_prediction.ipynb
 
 The environment is defined by `pyproject.toml`, `.python-version` and the generated `uv.lock`. The source directory is intentionally empty and this is an environment-only uv project, not an installable project package. Opening the notebook works without raw data because it contains only Markdown.
 
-For the later analysis, obtain the three CSVs as described in [data/README.md](data/README.md) and place them in `data/raw/`. Use paths relative to the repository root. Once analysis code is added, the final delivery must support Run All or one-command execution within 30 minutes on CPU or Colab, with outputs saved. This scaffold does not yet implement that analysis or claim its runtime.
+For Colab, make the project folder and the three CSVs under `data/raw/` available to the runtime before running the setup cell. See [data/README.md](data/README.md) for the file inventory. Section 0.1 checks Colab package versions against the recorded Colab environment and saves `reports/tables/environment_and_paths.csv`. The local setup above uses `uv.lock`. The final delivery must support Run All or one-command execution within 30 minutes on CPU or Colab, with outputs saved.
 
 ## Collaboration
 
-Follow each section's handoff in [docs/work-plan.md](docs/work-plan.md). Work on separate branches and change your assigned notebook cells; coordinate notebook edits to avoid JSON merge conflicts. Each partner reviews the other's outputs and understands the complete project. Keep data and local credentials out of Git.
+Follow each section's handoff in [docs/work-plan.md](docs/work-plan.md). Work on separate branches and change your assigned notebook cells; coordinate notebook edits to avoid JSON merge conflicts. Each partner reviews the other's outputs and understands the complete project. Keep generated data, row-level predictions, and local credentials out of Git.
 
 ## Requirements and sources
 
