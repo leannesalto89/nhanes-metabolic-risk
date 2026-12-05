@@ -1,5 +1,7 @@
 # Choosing a useful unsupervised layer
 
+> **Final outcome (notebook Sections 5.2–5.4).** This note is the plan written before the analysis. In the final notebook, PCA on the six diet inputs was assessed and not chosen (one component explains 79% of the diet variance, but all six answers would still be needed). The Isolation Forest anomaly score on diet reports was chosen as the unsupervised layer: it flags implausible reports, and adding it did not improve the models. The numbers below are planning diagnostics, not final results.
+
 **Planning evidence only.** The current deliverable remains a workspace with no analysis code. A local preliminary diagnostic was performed before the request to keep the repository free of code. Its implementation, predictions and fitted models are not committed. The numbers below guide future tasks; they are not final validation or test results.
 
 ## What was checked

@@ -1,6 +1,6 @@
 # Input groups and data-quality decisions
 
-This is a working English summary of `NHANES_Metabolic_Risk_Variables_HE_updated.docx` and the supplied CSV headers. Resolve cleaning details before implementation in notebook section 2.1.
+This is a working English summary of `NHANES_Metabolic_Risk_Variables_HE_updated.docx` and the supplied CSV headers. The cleaning rules actually applied are documented in notebook Sections 2.1–2.2.
 
 ## Target and file roles
 
