@@ -82,8 +82,8 @@ The environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`.
 │   └── unsupervised-plan.md
 ├── notebooks/
 │   └── 01_metabolic_risk_prediction.ipynb
-├── Source/
-│   └── metabolic_risk/              # placeholder; all code lives in the notebook
+├── src/
+│   └── metabolic_risk/              # placeholder; all code lives in the notebook (see its README)
 └── reports/
     ├── README.md
     ├── figures/                     # written by the notebook
