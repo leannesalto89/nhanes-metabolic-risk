@@ -63,6 +63,23 @@ For Colab, make the project folder and the three CSVs under `data/raw/` availabl
 
 Follow each section's handoff in [docs/work-plan.md](docs/work-plan.md). Work on separate branches and change your assigned notebook cells; coordinate notebook edits to avoid JSON merge conflicts. Each partner reviews the other's outputs and understands the complete project. Keep generated data, row-level predictions, and local credentials out of Git.
 
+## AI usage
+
+The course allows AI tools if their use is documented. Logs are in `ai-logs/`.
+
+### Shai
+
+- **Claude:** helped write the notebook code and conclusions for Chapters 6–8, the Chapter 6 and 7 explanation documents, the Chapter 7 plan, the report draft and its merge, and the presenter notes. Full transcript: `ai-logs/claude-transcript.pdf`.
+- **Cursor** (the Grok Build agent): set up the folder structure, then helped with the EDA code and explanations (Sections 2.3–2.4), the hyperparameter tuning code for Random Forest, logistic regression and LightGBM (Sections 4.2.2–4.2.4), and the redesign of their figures and notes. Log: `ai-logs/cursor-project-structure.md`.
+- **ChatGPT:** used for earlier notebook code. Shared conversations: [conversation 1](https://chatgpt.com/s/cx_6b14429075288191842ef69ff1d09999), [conversation 2](https://chatgpt.com/s/cx_6b14428605ac8191a512ce3d524b412d).
+
+### Leanne
+
+> **TODO (Leanne):** list the AI tools you used, what each was used for, and links or logs.
+
+The authors reviewed and ran all AI-assisted code and can explain every line.
+
+
 ## Requirements and sources
 
 The [course requirements map](docs/course-requirements.md) distinguishes the proposal from additional course requirements. The proposal names logistic regression and Random Forest; the course's slide 8, item 4 requires at least three families including GBDT. Slide 9, item 8 requires a useful unsupervised layer and allows dimensionality reduction, clustering or anomaly detection; PCA specifically is not mandatory.
