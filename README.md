@@ -1,52 +1,55 @@
 # NHANES Metabolic Risk Prediction
 
-Workspace for Leanne and Shai's course project. We will test whether diet and physical activity add predictive value beyond demographics and BMI when identifying adults who meet the supplied metabolic-risk definition at the survey visit. If they help, we will test whether fewer original intake questions retain the gain.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Xh2bU64ColD2aZduVLdhDOebegpL8rPk)
 
-**Current status.** The [working Colab notebook](https://colab.research.google.com/drive/1KVMrAsjPERflByIa-fH9qzIcKOEx31xw) contains the introduction, setup checks, and CSV inventory. Data cleaning, split creation, model training, and final evaluation are planned. This branch contains the Markdown notebook scaffold and the three input CSVs in `data/raw/`.
+Final course project by Leanne and Shai (TCDS27, Advanced Data Science). We test whether diet and physical-activity questions help a preventive health program decide whom to call first for follow-up screening, beyond demographics and BMI, when it can make 20 calls per 100 adults.
 
-Start with [the Hebrew work plan — חלוקת עבודה בעברית](docs/work-plan.md) and the [notebook scaffold](notebooks/01_metabolic_risk_prediction.ipynb). The scaffold and work plan use the same numbered headings and owners. The work plan records each task’s prerequisites and deliverables.
+**Status: complete.** All chapters (0–8) are implemented, and the notebook runs from top to bottom in about 15 minutes on a standard Colab CPU runtime.
 
-## Research and evaluation plan
+## Project links
 
-- Compare a training-prevalence naive baseline and regularized logistic regression, Random Forest and GBDT (planned implementation: LightGBM).
-- Compare four input sets before encoding: baseline (7), baseline plus diet (13), baseline plus activity (12), and all three groups (18). Compare each extension against its own model-family baseline using the same records and folds.
-- Use a persistent stratified 70/10/20 split of the labeled file with seed 42, after documenting duplicates. Fit learned preprocessing, feature selection and unsupervised transformations inside training folds only.
-- Report ROC-AUC and average precision. Use top-k ranking with a primary capacity of 20 calls per 100 adults and check capacities of 10 and 30 on validation. Compare recall and precision at the same capacity, and report subgroup errors and selection rates by age using the overall ranking. Evaluate the frozen primary rule on the locked internal test. F2 is a secondary check.
-- Assess a diet-only anomaly score and PCA as candidate unsupervised layers. The [planning note](docs/unsupervised-plan.md) explains why an anomaly score currently has priority for further validation. Do not automatically remove unusual records.
-- Include SHAP, three local explanations, prespecified subgroup errors and limitations.
+| What | Where |
+| --- | --- |
+| Main notebook (Colab, the version we present) | [NHANES Submission final](https://colab.research.google.com/drive/1Xh2bU64ColD2aZduVLdhDOebegpL8rPk) |
+| Same notebook in this repository, with saved outputs | [`notebooks/01_metabolic_risk_prediction.ipynb`](notebooks/01_metabolic_risk_prediction.ipynb) |
+| Hosted demo (bonus) | [Who gets called first? (Hugging Face Space)](https://huggingface.co/spaces/Leanne89/metabolic-risk-demo) |
+| Report and slides | [`reports/`](reports/) |
+| Work plan and section owners (Hebrew) | [`docs/work-plan.md`](docs/work-plan.md) |
+| Course requirements mapped to notebook sections | [`docs/course-requirements.md`](docs/course-requirements.md) |
 
-The target describes current status under a competition rule, rather than future disease onset. Blood pressure is part of the documented label definition but is unavailable in the CSVs, so the supplied labels cannot be reconstructed fully. See the [data dictionary](docs/data-dictionary.md).
+The notebook can be read from top to bottom without running it; every output is saved.
 
-## Folder structure
+## Answer in brief
 
-```text
-.
-├── README.md
-├── .gitignore
-├── .python-version
-├── pyproject.toml
-├── uv.lock
-├── data/
-│   ├── README.md
-│   ├── manifest.json
-│   ├── raw/                         # input CSVs tracked on this branch
-│   └── processed/                   # future split assignments, ignored
-├── docs/
-│   ├── work-plan.md                 # Hebrew assignments and dependencies
-│   ├── data-dictionary.md
-│   ├── course-requirements.md
-│   └── unsupervised-plan.md
-├── notebooks/
-│   └── 01_metabolic_risk_prediction.ipynb
-├── Source/
-│   └── metabolic_risk/              # empty placeholder for future shared code
-└── reports/
-    ├── README.md
-    ├── figures/
-    └── tables/
-```
+- **Research question:** do diet and physical-activity questions improve who is reached at 20 calls per 100 adults, beyond demographics and BMI? **No.** Adding a one-day diet recall, the activity questions or both changed Recall@20% on the internal test by less than about half a point, and every 95% bootstrap interval included zero (Sections 6.3.2 and 8.1.1).
+- **Recommendation:** a two-question intake form (age, plus height and weight for BMI) scored by the frozen LightGBM model, calling the top 20% by predicted risk. On the internal test this reaches 34.3% of at-risk adults (about 17 per 100 calls, against about 10 with random calls), about 85% of what a perfect ranking could reach (Sections 6.3–6.4 and 8.1.2).
+- **Main limits:** one NHANES release without survey weights, a label that includes blood pressure that is not in the data, BMI measured here but self-reported in practice, and weaker reach among at-risk men and Non-Hispanic Asian adults (Section 8.2).
 
-## Open the workspace
+## Workflow
+
+| Chapter | What it does |
+| --- | --- |
+| 0 Setup and Reproducibility | Installs and imports, fixed seed (42), paths, package-version check |
+| 1 Data Loading and Verification | Loads the three Kaggle CSVs and checks shapes, IDs and labels |
+| 2 Data Quality and Exploratory Analysis | Leakage and codebook rules, removal of two exact duplicates, a stratified 70/10/20 split saved to `data/processed/` (5,425 / 776 / 1,551 rows), EDA on the training set only |
+| 3 Baseline Pipeline | Naive baseline and regularized logistic regression on seven baseline inputs; first validation errors by age |
+| 4 Model and Feature Set Comparison | Logistic regression, Random Forest and LightGBM (GBDT), tuned inside the same 5-fold CV, on four input sets: baseline, + diet, + activity, + both |
+| 5 Fewer Inputs and Unsupervised Learning | Permutation importance and a shorter form; PCA on the diet inputs (not chosen) and an Isolation Forest anomaly score on diet reports (the chosen unsupervised layer: it flags implausible reports but did not improve the models) |
+| 6 Validation and Final Evaluation | Selection rule written before the test, referral and calibration on validation, choices frozen, internal test opened once with bootstrap intervals |
+| 7 Interpretation and Error Analysis | Global SHAP, a decision map, three local cases, errors by subgroup and label-sensitivity checks |
+| 8 Conclusions and Submission | Answer and recommendation, limitations, references and license, reproducibility checks, Kaggle submission file, hosted demo, team roles and runtime |
+
+Every learned step (imputation, scaling, encoding, PCA and the diet anomaly score) is fitted inside a scikit-learn `Pipeline` on training folds only. The internal test set was used once, after the choices were frozen in Section 6.2.
+
+## How to run
+
+### Colab (recommended, about 15 minutes on CPU)
+
+1. Open the [Colab notebook](https://colab.research.google.com/drive/1Xh2bU64ColD2aZduVLdhDOebegpL8rPk) and choose **Runtime → Run all**. No GPU, sign-in or API key is needed.
+2. The first code cell (Section 0) installs `gdown`, downloads a ZIP of this repository from a shared Google Drive link and extracts it under `/content/`. The three input CSVs are in `data/raw/` inside that ZIP.
+3. Outputs are written inside the runtime: figures to `reports/figures/`, tables to `reports/tables/`, the Kaggle file to `reports/submission.csv` and the demo model to `reports/model/demo_model.json`. Table 8.7b reports the runtime by chapter and in total.
+
+### Local
 
 Install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/). In a terminal at the repository root:
 
@@ -55,40 +58,68 @@ uv sync --locked
 uv run jupyter lab notebooks/01_metabolic_risk_prediction.ipynb
 ```
 
-The environment is defined by `pyproject.toml`, `.python-version` and the generated `uv.lock`. The source directory is intentionally empty and this is an environment-only uv project, not an installable project package. Opening the notebook works without raw data because it contains only Markdown.
+The environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`. The setup cell was written for Colab: it downloads the data ZIP and uses `/content/` paths. For a local run, set `PROJECT_ROOT` in that cell to the repository root and skip the download lines; the input CSVs are already in `data/raw/`.
 
-For Colab, make the project folder and the three CSVs under `data/raw/` available to the runtime before running the setup cell. See [data/README.md](data/README.md) for the file inventory. Section 0.1 checks Colab package versions against the recorded Colab environment and saves `reports/tables/environment_and_paths.csv`. The local setup above uses `uv.lock`. The final delivery must support Run All or one-command execution within 30 minutes on CPU or Colab, with outputs saved.
+## Repository structure
 
-## Collaboration
+```text
+.
+├── README.md
+├── .gitignore
+├── .python-version
+├── pyproject.toml
+├── uv.lock
+├── ai-logs/                         # AI-tool logs (see "Use of AI Tools")
+├── data/
+│   ├── README.md
+│   ├── manifest.json                # shapes and SHA-256 hashes of the input CSVs
+│   ├── raw/                         # train.csv, test.csv, sample_submission.csv
+│   └── processed/                   # split assignment, written by Section 2.2
+├── docs/
+│   ├── work-plan.md                 # Hebrew work plan and section owners
+│   ├── data-dictionary.md
+│   ├── course-requirements.md
+│   └── unsupervised-plan.md
+├── notebooks/
+│   └── 01_metabolic_risk_prediction.ipynb
+├── Source/
+│   └── metabolic_risk/              # placeholder; all code lives in the notebook
+└── reports/
+    ├── README.md
+    ├── figures/                     # written by the notebook
+    └── tables/                      # written by the notebook
+```
 
-Follow each section's handoff in [docs/work-plan.md](docs/work-plan.md). Work on separate branches and change your assigned notebook cells; coordinate notebook edits to avoid JSON merge conflicts. Each partner reviews the other's outputs and understands the complete project. Keep generated data, row-level predictions, and local credentials out of Git.
+## Use of AI Tools
 
-## AI usage
+AI tools were used to refine the writing, find relevant sources, clarify data science concepts, and assist with implementing the analysis workflow.
 
-The course allows AI tools if their use is documented. Logs are in `ai-logs/`.
-
-### Shai
-
-- **Claude:** helped write the notebook code and conclusions for Chapters 6–8, the Chapter 6 and 7 explanation documents, the Chapter 7 plan, the report draft and its merge, and the presenter notes. Full transcript: `ai-logs/claude-transcript.pdf`.
-- **Cursor** (the Grok Build agent): set up the folder structure, then helped with the EDA code and explanations (Sections 2.3–2.4), the hyperparameter tuning code for Random Forest, logistic regression and LightGBM (Sections 4.2.2–4.2.4), and the redesign of their figures and notes. Log: `ai-logs/cursor-project-structure.md`.
-- **ChatGPT:** used for earlier notebook code. Shared conversations: [conversation 1](https://chatgpt.com/s/cx_6b14429075288191842ef69ff1d09999), [conversation 2](https://chatgpt.com/s/cx_6b14428605ac8191a512ce3d524b412d).
+In addition, AI tools helped write and debug notebook code (data checks, pipelines, tuning, evaluation, figures and table formatting), solve Colab and GitHub setup problems, plan the work and its division, and draft the report and presentation notes. All AI-assisted code was reviewed and run by us, and we can explain every line.
 
 ### Leanne
 
-> **TODO (Leanne):** list the AI tools you used, what each was used for, and links or logs.
+- **ChatGPT** — shared conversations:
+  - [Project planning: metabolic risk model](https://chatgpt.com/share/6b144f63-cebc-83eb-b81f-77ec35faaa08)
+  - [Environment-check code (Section 0.1)](https://chatgpt.com/share/6b144f5b-6d44-83eb-89c1-fc7d3b743a91)
+  - [Baseline models and table formatting (Chapter 3)](https://chatgpt.com/share/6b144f2e-6258-83eb-b706-c1cf4c07914f)
+  - [Planning a section and splitting it into subgroups](https://chatgpt.com/share/6b144eec-cbcc-83eb-ade4-08d34a1df242)
+  - [Linking a Colab notebook to GitHub](https://chatgpt.com/share/6b144f23-a68c-83eb-8a0f-97954a1d8708)
+  - [Solving a Colab issue](https://chatgpt.com/share/6b144f15-6f60-83eb-ac66-31674975392b)
+- **Claude** — [shared conversation: project planning](https://claude.ai/share/eeb61c59-13ee-4ce9-b3c9-1893a0992b80). Claude also edited this repository's documentation; those commits are marked `Co-Authored-By: Claude`.
 
-The authors reviewed and ran all AI-assisted code and can explain every line.
+### Shai
 
+- **Claude** — helped write the notebook code and conclusions for Chapters 6–8, the Chapter 6 and 7 explanation documents, the Chapter 7 plan, the report draft and its merge, and the presenter notes. Full transcript: [`ai-logs/claude-transcript.pdf`](ai-logs/claude-transcript.pdf).
+- **Cursor** (Grok Build agent) — set up the folder structure, then helped with the EDA code and explanations (Sections 2.3–2.4), the hyperparameter-tuning code for Random Forest, logistic regression and LightGBM (Sections 4.2.2–4.2.4), and the redesign of their figures and notes. Log: [`ai-logs/cursor-project-structure.md`](ai-logs/cursor-project-structure.md).
+- **ChatGPT** — earlier notebook code. Shared conversations: [conversation 1](https://chatgpt.com/s/cx_6b14429075288191842ef69ff1d09999), [conversation 2](https://chatgpt.com/s/cx_6b14428605ac8191a512ce3d524b412d).
 
-## Requirements and sources
+## Data, license and sources
 
-The [course requirements map](docs/course-requirements.md) distinguishes the proposal from additional course requirements. The proposal names logistic regression and Random Forest; the course's slide 8, item 4 requires at least three families including GBDT. Slide 9, item 8 requires a useful unsupervised layer and allows dimensionality reduction, clustering or anomaly detection; PCA specifically is not mandatory.
-
-Planning used the supplied proposal, project-structure document, updated Hebrew variable dictionary, course PDF and data archive. Original Word/PDF files are retained outside this repository.
-
+- Data: processed CDC NHANES data from Kaggle's [AHOE Metabolic Risk Benchmark](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/data), listed under CC0 1.0. Kaggle labels it "NHANES 2019–2020", but the files match the NHANES 2017–March 2020 pre-pandemic release (Section 8.3.2).
+- 7,754 labeled rows in `train.csv` (7,752 after removing two exact duplicates) and 1,939 unlabeled rows in `test.csv`. IDs restart at zero and are not NHANES participant IDs.
+- Blood pressure is part of the target definition but is not in the CSVs, so we used the labels supplied by Kaggle (Section 8.3.3).
+- Full references, license notes and the CDC codebooks are in Section 8.3 of the notebook and in [`docs/data-dictionary.md`](docs/data-dictionary.md).
 - [Kaggle competition description](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/overview/description)
-- [Kaggle data and access terms](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/data)
 - [CDC NHANES physical activity codebook](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_PAQ.htm)
-- [Additional CDC codebooks and input definitions](docs/data-dictionary.md)
 
-The proposal reports CC0 1.0 for the processed data; competition licensing and redistribution terms still need confirmation from the accessible competition page. This repository does not grant a separate data or code license. The competition's “2019–2020” title and the linked CDC “2017–March 2020” codebooks should be distinguished when documenting provenance.
+This repository does not grant a separate data or code license.
