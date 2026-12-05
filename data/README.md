@@ -1,25 +1,23 @@
 # Data access and local storage
 
-This branch tracks the three project CSV files under `data/raw/`. The source is `ahoe-metabolic-risk-benchmark.zip` from the [Kaggle competition data page](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/data).
+The repository tracks the three project CSV files under `data/raw/`. The source is `ahoe-metabolic-risk-benchmark.zip` from the [Kaggle competition data page](https://www.kaggle.com/competitions/ahoe-metabolic-risk-benchmark/data).
 
 | File | Rows | Columns | Role |
 | --- | ---: | ---: | --- |
-| train.csv | 7,754 | 31 | 29 potential predictors, local ID and target; source of the future training, validation and internal-test sets |
+| train.csv | 7,754 | 31 | 29 potential predictors, local ID and target; source of the training, validation and internal-test sets |
 | test.csv | 1,939 | 30 | Same potential predictors and local ID; target unavailable |
 | sample_submission.csv | 1,939 | 2 | Submission format; the target value 0.5 is a placeholder |
 
-The initial archive inspection found 3,849 positive and 3,905 negative labeled rows (49.64% positive). IDs are unique within each file but restart at zero and must not be treated as NHANES participant IDs or model inputs. The inspection found two repeated predictor-and-label records after ignoring ID; decide and document the duplicate policy before splitting.
+The initial archive inspection found 3,849 positive and 3,905 negative labeled rows (49.64% positive). IDs are unique within each file but restart at zero and must not be treated as NHANES participant IDs or model inputs. The inspection found two repeated predictor-and-label records after ignoring ID; Section 2.1 documents them and Section 2.2 removes them before splitting.
 
 `manifest.json` records shapes and SHA-256 hashes of the original CSV bytes from the supplied ZIP. The manifest contains metadata for verifying the input files.
 
-Keep the raw files unchanged. Save derived data and the split assignment with its source hash in `data/processed/`. The branch does not yet contain a saved split.
+Keep the raw files unchanged. Section 2.2 writes the split to `data/processed/internal_split_assignment.csv` (each retained `id` mapped to `train`, `validation` or `internal_test`) and `data/processed/internal_split_metadata.csv`. These files are created when the notebook runs and are not committed.
 
-## Future split contract
+## Split used in the notebook
 
-Use the labeled file only. Resolve exact duplicates consistently, checking for conflicting targets before removal. With seed 42 and records ordered by ID, reserve a stratified 20% internal test, then reserve 12.5% of the remaining records for validation. This produces approximately 70/10/20 overall. Persist the actual IDs, cleaning policy and input hash before modeling. Keep the internal test locked until notebook section 6.3. Never report metrics for Kaggle's unlabeled `test.csv`.
-
-The local planning diagnostic used this provisional contract with two exact duplicates removed (5,425 training, 776 validation and 1,551 internal-test rows). Only training CV was scored. The project still needs to implement and verify its saved split; if duplicate or cleaning policy changes, invalidate the provisional diagnostic and record a new split before further experiments.
+Section 2.2 removes the two exact duplicate records (their targets agree) and makes a stratified 70/10/20 split of the 7,752 remaining labeled rows with seed 42: 5,425 training, 776 validation and 1,551 internal-test rows. The internal test set was opened once, in Section 6.3, after the choices were frozen in Section 6.2. Kaggle's unlabeled `test.csv` is only scored for the submission file (Section 8.5); no metric is reported for it.
 
 ## Provenance and terms
 
-The [proposal and source distinctions](../docs/course-requirements.md) and [variable dictionary](../docs/data-dictionary.md) describe the supplied processed NHANES data. Confirm competition terms before redistributing data. The supplied files omit original participant identifiers, survey weights and blood-pressure measurements; they do not support complete reconstruction of the target or nationally representative estimates.
+The [proposal and source distinctions](../docs/course-requirements.md) and [variable dictionary](../docs/data-dictionary.md) describe the supplied processed NHANES data. Reuse of the data and publication of the demo are covered in notebook Section 8.3.1. The supplied files omit original participant identifiers, survey weights and blood-pressure measurements; they do not support complete reconstruction of the target or nationally representative estimates.
