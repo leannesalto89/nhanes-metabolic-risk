@@ -13,7 +13,7 @@ Final course project by Leanne and Shai (TCDS27, Advanced Data Science). We test
 | Main notebook (Colab, the version we present) | [NHANES Submission final](https://colab.research.google.com/drive/1Xh2bU64ColD2aZduVLdhDOebegpL8rPk) |
 | Same notebook in this repository, with saved outputs | [`notebooks/01_metabolic_risk_prediction.ipynb`](notebooks/01_metabolic_risk_prediction.ipynb) |
 | Hosted demo (bonus) | [Who gets called first? (Hugging Face Space)](https://huggingface.co/spaces/Leanne89/metabolic-risk-demo) |
-| Report and slides | [`reports/`](reports/) |
+| Report and slides | [Report](reports/Metabolic_risk_report.docx) · [Slides](reports/Metabolic_Risk_Final.pptx) |
 | Work plan and section owners (Hebrew) | [`docs/work-plan.md`](docs/work-plan.md) |
 | Course requirements mapped to notebook sections | [`docs/course-requirements.md`](docs/course-requirements.md) |
 
@@ -69,7 +69,8 @@ The environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`.
 ├── .python-version
 ├── pyproject.toml
 ├── uv.lock
-├── ai-logs/                         # AI-tool logs (see "Use of AI Tools")
+├── claude-transcript.pdf            # AI-tool log (see "Use of AI Tools")
+├── cursor-project-structure.md      # AI-tool log (see "Use of AI Tools")
 ├── data/
 │   ├── README.md
 │   ├── manifest.json                # shapes and SHA-256 hashes of the input CSVs
@@ -86,6 +87,8 @@ The environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`.
 │   └── metabolic_risk/              # placeholder; all code lives in the notebook (see its README)
 └── reports/
     ├── README.md
+    ├── Metabolic_risk_report.docx   # final report
+    ├── Metabolic_Risk_Final.pptx    # slides
     ├── figures/                     # written by the notebook
     └── tables/                      # written by the notebook
 ```
@@ -109,8 +112,8 @@ In addition, AI tools helped write and debug notebook code (data checks, pipelin
 
 ### Shai
 
-- **Claude** — helped write the notebook code and conclusions for Chapters 6–8, the Chapter 6 and 7 explanation documents, the Chapter 7 plan, the report draft and its merge, and the presenter notes. Full transcript: [`ai-logs/claude-transcript.pdf`](ai-logs/claude-transcript.pdf).
-- **Cursor** (Grok Build agent) — set up the folder structure, then helped with the EDA code and explanations (Sections 2.3–2.4), the hyperparameter-tuning code for Random Forest, logistic regression and LightGBM (Sections 4.2.2–4.2.4), and the redesign of their figures and notes. Log: [`ai-logs/cursor-project-structure.md`](ai-logs/cursor-project-structure.md).
+- **Claude** — helped write the notebook code and conclusions for Chapters 6–8, the Chapter 6 and 7 explanation documents, the Chapter 7 plan, the report draft and its merge, and the presenter notes. Full transcript: [`claude-transcript.pdf`](claude-transcript.pdf).
+- **Cursor** (Grok Build agent) — set up the folder structure, then helped with the EDA code and explanations (Sections 2.3–2.4), the hyperparameter-tuning code for Random Forest, logistic regression and LightGBM (Sections 4.2.2–4.2.4), and the redesign of their figures and notes. Log: [`cursor-project-structure.md`](cursor-project-structure.md).
 - **ChatGPT** — earlier notebook code. Shared conversations: [conversation 1](https://chatgpt.com/s/cx_6b14429075288191842ef69ff1d09999), [conversation 2](https://chatgpt.com/s/cx_6b14428605ac8191a512ce3d524b412d).
 
 ## Data, license and sources
