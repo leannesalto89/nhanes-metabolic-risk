@@ -1,0 +1,21 @@
+[project]
+name = "nhanes-metabolic-risk"
+version = "0.1.0"
+description = "Workspace environment for the NHANES metabolic risk course project"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "numpy>=2,<3",
+  "pandas>=2.2,<3",
+  "scikit-learn>=1.5,<2",
+  "lightgbm>=4.5,<5",
+  "shap>=0.46,<1",
+  "matplotlib>=3.9,<4",
+  "seaborn>=0.13,<1",
+  "jupyterlab>=4.2,<5",
+  "nbconvert>=7.16,<8",
+  "nbformat>=5.10,<6",
+  "ipykernel>=6.29,<8",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,93 @@
+{
+  "source_archive": "ahoe-metabolic-risk-benchmark.zip",
+  "description": "Metadata of original CSV bytes; no raw records included.",
+  "files": {
+    "sample_submission.csv": {
+      "rows": 1939,
+      "column_count": 2,
+      "columns": [
+        "id",
+        "target"
+      ],
+      "sha256": "34290a4b663fd392fa0271b0800651a730984b4ee1758194039299bc5221a115",
+      "labels_available": false
+    },
+    "test.csv": {
+      "rows": 1939,
+      "column_count": 30,
+      "columns": [
+        "id",
+        "age",
+        "gender",
+        "ethnicity",
+        "poverty_ratio",
+        "education",
+        "marital_status",
+        "bmi",
+        "weight_kg",
+        "height_cm",
+        "waist_cm",
+        "hba1c",
+        "hdl_mgdl",
+        "total_chol",
+        "triglycerides",
+        "ldl_mgdl",
+        "crp_mgl",
+        "vigorous_work_activity",
+        "moderate_work_activity",
+        "vigorous_minutes_per_day",
+        "vigorous_recreational",
+        "moderate_rec_minutes",
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "protein_g",
+        "sodium_mg",
+        "saturated_fat_g",
+        "activity_score",
+        "protein_ratio"
+      ],
+      "sha256": "fda7b4b8101ee849b810ef7956f2f97f71ea68508008bb7ebaa70fa37182885c",
+      "labels_available": false
+    },
+    "train.csv": {
+      "rows": 7754,
+      "column_count": 31,
+      "columns": [
+        "id",
+        "age",
+        "gender",
+        "ethnicity",
+        "poverty_ratio",
+        "education",
+        "marital_status",
+        "bmi",
+        "weight_kg",
+        "height_cm",
+        "waist_cm",
+        "hba1c",
+        "hdl_mgdl",
+        "total_chol",
+        "triglycerides",
+        "ldl_mgdl",
+        "crp_mgl",
+        "vigorous_work_activity",
+        "moderate_work_activity",
+        "vigorous_minutes_per_day",
+        "vigorous_recreational",
+        "moderate_rec_minutes",
+        "calories",
+        "carbs_g",
+        "fat_g",
+        "protein_g",
+        "sodium_mg",
+        "saturated_fat_g",
+        "activity_score",
+        "protein_ratio",
+        "target"
+      ],
+      "sha256": "e43678e879efedfda3db207954ba5a648ff7a8ac38cf548247b305f0d6468f6a",
+      "labels_available": true
+    }
+  }
+}
