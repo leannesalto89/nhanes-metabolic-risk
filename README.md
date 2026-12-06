@@ -98,7 +98,7 @@ The environment is defined by `pyproject.toml`, `.python-version` and `uv.lock`.
 
 AI tools were used to refine the writing, find relevant sources, clarify data science concepts, and assist with implementing the analysis workflow.
 
-In addition, AI tools helped write and debug notebook code (data checks, pipelines, tuning, evaluation, figures and table formatting), solve Colab and GitHub setup problems, plan the work and its division, and draft the report and presentation notes. All AI-assisted code was reviewed and run by us, and we can explain every line.
+In addition, AI tools helped write and debug notebook code (data checks, pipelines, tuning, evaluation, figures and table formatting), solve Colab and GitHub setup problems, plan the work and its division, and draft the report and presentation style and notes. All AI-assisted code was reviewed and run by us, and we can explain every line.
 
 ### Leanne
 
