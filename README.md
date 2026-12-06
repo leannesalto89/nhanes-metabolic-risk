@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1Xh2bU64ColD2aZduVLdhDOebegpL8rPk)
 
-Final course project by Leanne and Shai (TCDS27, Advanced Data Science). We test whether diet and physical-activity questions help a preventive health program decide whom to call first for follow-up screening, beyond demographics and BMI, when it can make 20 calls per 100 adults.
+Final course project by Leanne Salto and Shai Mataraso (TCDS27, Advanced Data Science). We test whether diet and physical-activity questions help a preventive health program decide whom to call first for follow-up screening, beyond demographics and BMI, when it can make 20 calls per 100 adults.
 
 **Status: complete.** All chapters (0–8) are implemented, and the notebook runs from top to bottom in about 15 minutes on a standard Colab CPU runtime.
 
